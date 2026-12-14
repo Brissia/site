@@ -251,3 +251,46 @@
   color: var(--foreground);
   border-color: var(--border);
 }
+
+/* ------------------------------------------------------------------
+   People page: the few looping motions. All stop under "reduce motion"
+   through the global rule in the base layer.
+------------------------------------------------------------------- */
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit {
+  animation: orbit 30s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 60s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes nudge-down {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+.nudge-down {
+  animation: nudge-down 1.6s ease-in-out infinite;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--foreground);
+}
