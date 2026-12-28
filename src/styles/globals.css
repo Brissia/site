@@ -294,3 +294,226 @@
   color: transparent;
   -webkit-text-stroke: 1px var(--foreground);
 }
+
+/* ------------------------------------------------------------------
+   Data stories inside essays (src/components/data-story.tsx).
+   No data-phase, or "done": the finished figure. "pre": rewound, waiting
+   off screen. "play": on its way to the finished figure.
+------------------------------------------------------------------- */
+.count {
+  position: relative;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.count[data-shown] {
+  color: transparent;
+}
+.count[data-shown]::after {
+  content: attr(data-shown);
+  position: absolute;
+  right: 0;
+  top: 0;
+  /* Same box as the text it covers, so both share the baseline. */
+  line-height: normal;
+  color: var(--foreground);
+}
+
+.story {
+  margin-block: 3rem;
+  padding-block: 1.75rem 1.25rem;
+  border-block: 1px solid var(--border);
+  font-family: var(--font-sans);
+  line-height: 1.4;
+}
+.story figcaption {
+  margin-top: 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.story-number {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 18vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.story-label {
+  margin-top: 0.5rem;
+  font-size: 1.0625rem;
+  min-height: 3em;
+}
+@media (min-width: 40rem) {
+  .story-label {
+    min-height: 1.5em;
+  }
+}
+.story-small {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.dot {
+  fill: var(--foreground);
+  stroke: var(--foreground);
+  stroke-width: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.dot-lost {
+  fill: transparent;
+  stroke: var(--muted);
+  stroke-width: 0.45;
+}
+.ring {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 0.45;
+}
+[data-phase="pre"] .dot {
+  transform: scale(0);
+}
+[data-phase="pre"] .ring {
+  opacity: 0;
+}
+[data-phase="play"] .dot {
+  animation: dot-in 400ms var(--ease-editorial) var(--in) backwards;
+}
+[data-phase="play"] .dot-lost {
+  animation:
+    dot-in 400ms var(--ease-editorial) var(--in) backwards,
+    dot-out 500ms ease-out var(--out) backwards;
+}
+[data-phase="play"] .ring {
+  animation: ring-in 300ms ease-out var(--in) backwards;
+}
+@keyframes dot-in {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes dot-out {
+  from {
+    fill: var(--foreground);
+    stroke-width: 0;
+  }
+}
+@keyframes ring-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.circle-from,
+.circle-to {
+  border-radius: 9999px;
+  background: var(--foreground);
+}
+/* The large circle takes what is left of the row; the small one is that width times the ratio. */
+.circle-from {
+  width: calc(233% * var(--ratio) * 0.95);
+  aspect-ratio: 1;
+}
+[data-phase="pre"] .circle-from,
+[data-phase="pre"] .circle-text {
+  opacity: 0;
+}
+[data-phase="pre"] .circle-to {
+  transform: scale(0);
+}
+[data-phase="play"] .circle-from {
+  animation: ring-in 500ms ease-out backwards;
+}
+[data-phase="play"] .circle-to {
+  animation: circle-grow 1900ms cubic-bezier(0.65, 0, 0.35, 1) 600ms backwards;
+}
+[data-phase="play"] .circle-text {
+  animation: ring-in 500ms ease-out 1700ms backwards;
+}
+@keyframes circle-grow {
+  0% {
+    transform: scale(0);
+  }
+  12% {
+    transform: scale(var(--ratio));
+  }
+}
+
+.bar {
+  position: absolute;
+  inset-block: 0;
+  background: var(--foreground);
+  transform-origin: left;
+}
+.bar-down {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--foreground);
+  transform-origin: right;
+}
+[data-phase="pre"] .bar {
+  transform: scaleX(0);
+}
+[data-phase="play"] .bar {
+  animation: bar-in 1300ms var(--ease-editorial) var(--in) backwards;
+}
+@keyframes bar-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.column {
+  height: var(--h);
+  background: var(--foreground);
+}
+.column-quiet {
+  background: var(--muted);
+}
+[data-phase="pre"] .column {
+  height: 0;
+}
+[data-phase="play"] .column {
+  animation: column-in var(--for) var(--ease-editorial) var(--in) backwards;
+}
+@keyframes column-in {
+  from {
+    height: 0;
+  }
+}
+
+.live-table td {
+  font-variant-numeric: tabular-nums;
+}
+/* One length for every column, so bars can be compared across the table. */
+.live-table td.has-bar {
+  min-width: 5.75rem;
+}
+/* Up to three columns fit on a phone without scrolling sideways. */
+.live-table table:not(:has(th:nth-child(4))) {
+  min-width: 0;
+}
+.live-table td.has-bar::after {
+  content: "";
+  display: block;
+  height: 3px;
+  margin-top: 0.4rem;
+  width: calc(var(--v) * 5rem);
+  background: var(--foreground);
+  transform-origin: left;
+}
+[data-phase="pre"].live-table tbody tr {
+  opacity: 0;
+}
+[data-phase="play"].live-table tbody tr {
+  animation: row-in 450ms ease-out var(--in) backwards;
+}
+[data-phase="play"].live-table td.has-bar::after {
+  animation: bar-in 1100ms var(--ease-editorial) var(--in) backwards;
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

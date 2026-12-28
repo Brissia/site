@@ -21,6 +21,7 @@ export function formatCoordinates([lat, lng]: [number, number]): string {
 
 export function countWords(text: string): number {
   return text
+    .replace(/<\/?[A-Z][^>]*>/g, "")
     .replace(/[#>*_`\[\]()]/g, " ")
     .split(/\s+/)
     .filter(Boolean).length;
