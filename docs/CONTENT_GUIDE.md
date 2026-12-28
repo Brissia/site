@@ -150,6 +150,22 @@ Every word of the interface, in both languages, lives in one file: `src/i18n/dic
 
 Standard Markdown: `##` headings, `>` for pull quotes (rendered large, in serif italic), lists, links, images. Start headings at `##`; the title is already the `#`.
 
+### Data that moves
+
+Essays can show numbers, tables and comparisons that play once when the reader reaches them. Without JavaScript or with "reduce motion" on, the finished figure is shown. Every value goes between quotes, numbers without separators; use `|` between items and `:` before each value. Always say the source in `note`.
+
+| Write | What it does |
+|-------|--------------|
+| `<N>44%</N>` | Counts up inside the sentence |
+| `<DotBalance total="217" lost="128" start="..." middle="..." end="..." note="..." />` | One dot per unit; some empty out and the balance is left |
+| `<DotShare part="14" label="..." note="..." />` | A share of a hundred dots |
+| `<CircleGrowth from="150" to="7500" fromLabel="..." toLabel="..." fromNote="..." toNote="..." note="..." />` | Two circles, areas to scale |
+| `<Bars data="Name:44\|Other:-12" suffix="%" signed="true" note="..." />` | Bars; negative values are drawn as outlines to the left |
+| `<Columns data="Name:477\|Other:2600" prefix="US$" note="..." />` | Two or three columns on one scale |
+| `<LiveTable bars="2,3">` + a Markdown table + `</LiveTable>` | Rows arrive one by one, numbers count up. `bars` are the columns that also get a bar. Leave a blank line before and after the table |
+
+Example: `src/content/ideas/que-no-deberian-estudiar-las-wawas-en-2027.mdx`.
+
 ## When the build fails
 
 The error names the file and the problem, for example:

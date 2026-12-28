@@ -448,6 +448,7 @@ export function sectionNames(lang: Lang): Record<Collection, string> {
 /** Body text without Markdown marks, capped so the search page stays light. */
 const plainText = (body: string) =>
   body
+    .replace(/<\/?[A-Z][^>]*>/g, "")
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/[#>*_`]/g, "")
     .replace(/\s+/g, " ")

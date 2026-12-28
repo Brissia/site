@@ -2,9 +2,18 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import Image from "next/image";
 import type { ComponentProps } from "react";
 import remarkGfm from "remark-gfm";
+import { Bars, CircleGrowth, Columns, DotBalance, DotShare, LiveTable, N } from "./data-story";
 import { Link } from "./link";
 
 const components = {
+  // Animated data for essays: props are plain text, see docs/CONTENT_GUIDE.md.
+  N,
+  DotBalance,
+  DotShare,
+  CircleGrowth,
+  Bars,
+  Columns,
+  LiveTable,
   // Images inside long-form: full column, black and white, lazy by default.
   img: ({ src, alt }: ComponentProps<"img">) =>
     typeof src === "string" ? (

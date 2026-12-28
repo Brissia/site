@@ -67,7 +67,7 @@ Typography: `font-display` (serif, hierarchy), `font-sans` (body), `font-mono` t
 
 Layout: `.shell` gives the page margins; sections use a 12-column grid from the `lg` breakpoint. Below that every section has its own single-column composition. Styles are written mobile first: base classes are the phone, prefixes add the larger screens.
 
-Motion: one entrance (`Reveal`: fade plus 10px, 350ms, ease-out), a reading progress line on essays, and hover micro-interactions. `prefers-reduced-motion` disables all of it.
+Motion: one entrance (`Reveal`: fade plus 10px, 350ms, ease-out), a reading progress line on essays, hover micro-interactions, and data figures inside essays (`data-story.tsx`) that play once on scroll. `prefers-reduced-motion` disables all of it.
 
 ## Content layer
 
