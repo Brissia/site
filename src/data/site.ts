@@ -26,6 +26,13 @@ export const site = {
     width: 1285,
     height: 1766,
   },
+  /** Preview shown when the homepage link is shared. Rename the file if it changes: social networks cache it by address. */
+  shareImage: {
+    url: "/images/share-home.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Brissia Benavente. Digital Nomad, Business Scientist, Growth & Expansion Strategist.",
+  },
   social: {
     linkedin: "https://www.linkedin.com/in/brissiabenavente/",
     instagram: "https://www.instagram.com/brissiabenavente/",

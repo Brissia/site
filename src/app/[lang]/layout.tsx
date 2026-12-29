@@ -30,8 +30,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: languageAlternates("/"),
       types: { "application/rss+xml": [{ url: "/feed.xml", title: `${site.name}: Ideas` }] },
     },
-    openGraph: { type: "website", siteName: site.name, url: localize("/", lang), title: site.name, description: t.description },
-    twitter: { card: "summary", title: site.name, description: t.description },
+    openGraph: { type: "website", siteName: site.name, url: localize("/", lang), title: site.name, description: t.description, images: [site.shareImage] },
+    twitter: { card: "summary_large_image", title: site.name, description: t.description, images: [site.shareImage] },
     robots: { index: true, follow: true },
   };
 }
