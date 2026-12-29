@@ -30,12 +30,34 @@ The newsletter runs on Kit (form "Newsletter site", id 10251338). Both the foote
 - **Popup** (`src/components/newsletter-popup.tsx`): appears after 60 seconds of reading, counted across pages in the same visit and only while the tab is visible. It is a card in the corner (a bottom sheet on mobile), not a modal: it does not block the page or take focus, and closes with Esc. After "close" it stays quiet for 30 days in that browser; after subscribing, it never shows again. `DELAY_SECONDS` and `QUIET_DAYS` at the top of the file change both.
 - Texts in both languages: `footer` and `popup` in `src/i18n/dictionaries.ts`.
 
-## 5. Analytics
+## 5. Analytics and short links
 
-Cookieless, no personal data. Nothing loads until `NEXT_PUBLIC_ANALYTICS_SRC` is set.
+The site measures itself. No cookies, nothing stored in the visitor's browser, no address saved. Code: `src/lib/metrics/`, `src/components/analytics.tsx`, `src/app/l/`, `src/app/panel/`.
 
-- **Umami** (free cloud tier or self-hosted): `NEXT_PUBLIC_ANALYTICS_SRC=https://cloud.umami.is/script.js` and `NEXT_PUBLIC_ANALYTICS_ID=<website id>`.
-- **Plausible** (paid cloud, free if self-hosted): `NEXT_PUBLIC_ANALYTICS_SRC=https://plausible.io/js/script.js` and `NEXT_PUBLIC_ANALYTICS_DOMAIN=brissiabenavente.com`.
+**Setup, once**
+
+1. Vercel, project `site`, Storage, create a **Neon** Postgres database (free plan) and connect it to the project. This adds `DATABASE_URL`. The tables are created on first use.
+2. Vercel, Settings, Environment Variables: add `PANEL_PASSWORD`, at least 12 characters.
+3. Redeploy, then open `/panel`.
+
+**Use**
+
+- `/panel/links` creates one short link per channel for each piece: `/l/growth-li` for LinkedIn, `/l/growth-ig` for Instagram. Share each one only in its channel.
+- `/l/linkedin`, `/l/instagram` and `/l/newsletter` are permanent links to the homepage, for the profile or bio. They need no setup.
+- `/panel` compares channels: visits, share, clicks, reading time, scroll depth and main country. LinkedIn, Instagram, Directo and Newsletter are always listed (`mainChannels`).
+- `/panel/audiencia` shows who reads: country, city, browser language, device and what each country reads, for everyone or for one channel.
+
+**How it counts**
+
+- A **visit** is one person on one day. The anonymous code changes at midnight UTC, so the same person on two days is two visits.
+- The channel comes from the short link; without one, from the referring site. With neither, the visit is Directo. Later pages and actions that day keep the channel that brought the person.
+- A subscription is counted when the form is sent. Kit's own number, after confirmation, can be lower.
+- Known crawlers and link previews are left out. So is any browser signed in to `/panel`, and every preview deployment.
+- Country and city are approximate, worked out by Vercel from the connection. On your computer they are empty. Age, gender and job cannot be known from a web page.
+- Changing `DATABASE_URL` changes the anonymous codes from that moment.
+- Channels live in `src/lib/metrics/channels.ts`. The time zone for days is `TIME_ZONE` in `src/lib/metrics/queries.ts`.
+
+On your computer, with `DATABASE_URL` empty, `npm run dev` uses a local database in `.data/`.
 
 ## 6. After the first deploy
 
